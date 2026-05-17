@@ -11,26 +11,12 @@ namespace apitest2.Controllers
     [ApiController]
     public class SongController : ControllerBase
     {
-        // GET: api/<ValuesController>
-        [HttpGet]
-        public IEnumerable<string> Get()
-        {
-            return new string[] { "value1", "value2" };
-        }
-
-        // GET api/<ValuesController>/5
-        [HttpGet("{id}")]
-        public string Get(int id)
-        {
-            return "value";
-        }
-
         // POST api/<ValuesController>
         [HttpPost]
         public void Post([FromBody] string songId)
         {
             SongService songService = new SongService();
-            GoogleDriveUploaderService uploader = new GoogleDriveUploaderService();
+            GoogleDriveUploaderService driveUploaderService = new GoogleDriveUploaderService();
 
             songService.DownloadYoutubeVideoAsync(songId);
 
@@ -42,20 +28,7 @@ namespace apitest2.Controllers
 
             var mediaFiles = Directory.GetFiles(root + "/Media");
 
-            GoogleDriveUploaderService driveUploader = new GoogleDriveUploaderService();
-            driveUploader.UploadFile(mediaFiles[^1]);
-        }
-
-        // PUT api/<ValuesController>/5
-        [HttpPut("{id}")]
-        public void Put(int id, [FromBody] string value)
-        {
-        }
-
-        // DELETE api/<ValuesController>/5
-        [HttpDelete("{id}")]
-        public void Delete(int id)
-        {
+            driveUploaderService.UploadFile(mediaFiles[^1]);
         }
     }
 }
