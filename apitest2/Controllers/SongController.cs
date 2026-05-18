@@ -13,12 +13,12 @@ namespace apitest2.Controllers
     {
         // POST api/<ValuesController>
         [HttpPost]
-        public void Post([FromBody] string songId)
+        public void Post([FromBody] string ytVideoId)
         {
             SongService songService = new SongService();
             GoogleDriveUploaderService driveUploaderService = new GoogleDriveUploaderService();
 
-            songService.DownloadYoutubeVideoAsync(songId);
+            songService.DownloadYoutubeVideoAsync(ytVideoId);
 
             var builder = WebApplication.CreateBuilder();
             var app = builder.Build();

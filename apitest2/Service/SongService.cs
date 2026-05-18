@@ -5,12 +5,12 @@ namespace apitest2.Service
 {
     public class SongService
     {
-        public async void DownloadYoutubeVideoAsync(string songId)
+        public async void DownloadYoutubeVideoAsync(string ytVideoId)
         {
             try
             {
                 var youtube = new YoutubeClient();
-                var manifest = await youtube.Videos.Streams.GetManifestAsync(songId);
+                var manifest = await youtube.Videos.Streams.GetManifestAsync(ytVideoId);
 
                 var streamInfo = manifest
                     .GetVideoStreams()
@@ -18,7 +18,7 @@ namespace apitest2.Service
                     .GetWithHighestVideoQuality();
 
                 var stream = await youtube.Videos.Streams.GetAsync(streamInfo);
-                await youtube.Videos.Streams.DownloadAsync(streamInfo, $"Media/{songId}.{streamInfo.Container}");
+                await youtube.Videos.Streams.DownloadAsync(streamInfo, $"Media/{ytVideoId}.{streamInfo.Container}");
             }
             catch (Exception)
             {
